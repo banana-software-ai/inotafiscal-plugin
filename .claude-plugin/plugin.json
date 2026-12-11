@@ -1,7 +1,7 @@
 {
   "name": "inotafiscal",
   "displayName": "iNotaFiscal",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Emita, consulte e cancele as notas fiscais de serviço (NFS-e) da sua empresa, do MEI e do Simples Nacional ao Lucro Presumido e Real, e emita a NFC-e e a NF-e dos produtos que ela já vendeu, com a mesma conta do WhatsApp do iNotaFiscal. Toda nota sai de um resumo que você confere antes. Documento fiscal, sem pagamento nem transferência de dinheiro.",
   "author": {
     "name": "Banana Software",
@@ -20,7 +20,6 @@
     "lucro presumido",
     "lucro real"
   ],
-  "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://inotafiscal.com.br/privacidade",
   "supportUrl": "https://wa.me/553530910939",
   "documentationUrl": "https://github.com/banana-software-ai/inotafiscal-plugin#readme",
