@@ -1,6 +1,6 @@
 ---
 name: notas-fiscais
-description: Emitir, consultar e cancelar notas fiscais de serviço (NFS-e) e emitir NFC-e e NF-e de produtos já vendidos, pelo conector iNotaFiscal. Use quando a pessoa pedir para emitir nota de serviço ou de venda, ver notas emitidas ou recebidas, baixar o PDF ou o XML, receber a nota no WhatsApp, saber quantas notas restam, cancelar uma nota de serviço, cadastrar um serviço, trocar o certificado digital ou informar a inscrição municipal da empresa.
+description: Emitir, consultar e cancelar notas fiscais de serviço (NFS-e) e emitir NFC-e e NF-e de produtos já vendidos, pelo conector iNotaFiscal. Use quando a pessoa pedir para emitir nota de serviço ou de venda, ver notas emitidas ou recebidas, pegar o PDF ou o XML, receber a nota no WhatsApp, saber quantas notas restam, cancelar uma nota de serviço, cadastrar um serviço, trocar o certificado digital ou informar a inscrição municipal da empresa.
 ---
 
 # Notas fiscais com o iNotaFiscal
@@ -33,7 +33,7 @@ Só marque iss_retido quando a pessoa disser que o cliente retém o ISS; nunca d
 
 ### Lucro Presumido e Real
 
-O resumo mostra o ISS pela alíquota da prefeitura, o IBS e a CBS e o total aproximado de tributos. Para cliente com CNPJ, preparar_nota pergunta se ele retém imposto federal (IR, PIS, Cofins, CSLL ou INSS): mande a resposta da pessoa em cliente_retem_federal, que fica guardada no cliente. Se ele retém, os valores retidos nesta nota vêm da pessoa (do cliente ou do contador) em retencoes_federais; {} quando nesta nota ele não retém nada. Nunca calcule nem chute esses valores.
+O resumo mostra o ISS pela alíquota da prefeitura, o IBS e a CBS e o total aproximado de tributos. Para cliente com CNPJ, preparar_nota pergunta se ele retém imposto federal (IR, PIS, Cofins, CSLL ou INSS): mande a resposta da pessoa em cliente_retem_federal, que fica guardada no cliente. Se ele retém, os valores retidos nesta nota vêm da pessoa (do cliente ou do contador) em retencoes_federais; quando nesta nota ele não retém nada, mande retencoes_federais vazio, sem nenhum valor. Nunca calcule nem chute esses valores.
 
 Em Barueri (SP), a nota sai pela prefeitura: quando preparar_nota listar os códigos do serviço na lista de Barueri, pergunte qual vale e mande em codigo_servico_barueri; o cliente com CNPJ precisa de e-mail (email_cliente, como a pessoa informou), e a empresa, da inscrição municipal de 7 caracteres (informar_inscricao_municipal).
 
@@ -68,7 +68,7 @@ Mostre o resumo de preparar_nfce ou preparar_nfe e só chame emitir_nfce ou emit
 ## Consultar
 
 - **listar_notas:** as notas da empresa, das mais novas para as mais antigas, com filtro por mês da competência (competencia, ou de e ate) e por cliente (cliente_id). Traz o resumo do período (quantidade e soma das autorizadas por mês, a mesma conta do faturamento) e, quando há mais notas, o código da próxima página (pagina).
-- **Notas emitidas fora do iNotaFiscal:** listar_notas traz também as NFS-e que a empresa emitiu em outro sistema (origem "emitida fora do iNotaFiscal"), lidas do sistema nacional da NFS-e. Diga a origem quando ela aparecer. A situação dessas notas vale até a data da conferência que a resposta informa. Cancelar, substituir ou baixar o PDF delas é no sistema em que foram emitidas.
+- **Notas emitidas fora do iNotaFiscal:** listar_notas traz também as NFS-e que a empresa emitiu em outro sistema (origem "emitida fora do iNotaFiscal"), lidas do sistema nacional da NFS-e. Diga a origem quando ela aparecer. A situação dessas notas vale até a data da conferência que a resposta informa. Cancelar, substituir ou pegar o PDF delas é no sistema em que foram emitidas.
 - **listar_notas_recebidas:** as NFS-e que a empresa recebeu de fornecedores, com o mesmo filtro por período e o resumo por mês.
 - **consultar_nota:** a situação real de uma NFS-e e o próximo passo; na autorizada pelo iNotaFiscal, os links do PDF e do XML, que valem 24 horas. Serve também para a nota emitida fora e para a nota recebida.
 - **consultar_saldo e listar_empresas:** quantas notas restam no mês ou no teste grátis. Quando as notas acabam, a resposta diz onde estão os preços. Nada é vendido por aqui.
@@ -84,4 +84,4 @@ enviar_nota_whatsapp manda o PDF e o XML de uma NFS-e autorizada pelo iNotaFisca
 
 ## Dados
 
-CPF de cliente aparece mascarado nas respostas. Não peça para a pessoa repetir documentos que já estão salvos. A conexão vale só para as empresas que a pessoa escolheu; para desconectar, ela usa https://inotafiscal.com.br/conexoes.
+CPF de cliente aparece mascarado nas respostas. Não peça para a pessoa repetir documentos que já estão salvos. A conexão vale só para as empresas que a pessoa escolheu; para desconectar, ela usa a página Aplicativos conectados, no site do iNotaFiscal.
