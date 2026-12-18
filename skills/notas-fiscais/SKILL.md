@@ -1,6 +1,6 @@
 ---
 name: notas-fiscais
-description: Emitir, consultar e cancelar notas fiscais de serviço (NFS-e) e emitir NFC-e e NF-e de produtos já vendidos, pelo conector iNotaFiscal. Use quando a pessoa pedir para emitir nota de serviço ou de venda, ver notas emitidas ou recebidas, pegar o PDF ou o XML, receber a nota no WhatsApp, saber quantas notas restam, cancelar uma nota de serviço, cadastrar um serviço, trocar o certificado digital ou informar a inscrição municipal da empresa.
+description: Emitir, consultar e cancelar notas fiscais de serviço (NFS-e) e emitir NFC-e e NF-e de produtos já vendidos, pelo conector iNotaFiscal. Use quando a pessoa pedir para emitir nota de serviço ou de venda, ver notas emitidas ou recebidas, pegar o PDF ou o XML, receber a nota no WhatsApp, saber quantas notas restam, cancelar uma nota de serviço, cadastrar um serviço, trocar o certificado digital, informar a inscrição municipal ou ajustar os tributos aproximados das notas do Simples.
 ---
 
 # Notas fiscais com o iNotaFiscal
@@ -19,7 +19,7 @@ O iNotaFiscal emite a NFS-e no sistema nacional da NFS-e para MEI e para empresa
 
 ### Antes de preparar
 
-1. **Cliente:** listar_clientes com parte do nome ou do CNPJ. Cliente que não está lá entra pelo CNPJ (o nome vem da Receita) ou pelo CPF com o nome da pessoa. sem_identificacao só quando a pessoa disser que o cliente não tem CPF nem CNPJ (um estrangeiro, por exemplo); CPF ou CNPJ que você não entendeu não é motivo, pergunte de novo.
+1. **Cliente:** listar_clientes com parte do nome ou do CNPJ. Cliente que não está lá entra pelo CNPJ (o nome vem da Receita) ou, para pessoa física, pelo CPF com o nome da pessoa (ou pelo link seguro que a resposta informar, quando o aplicativo não aceitar CPF na conversa). sem_identificacao só quando a pessoa disser que o cliente não tem CPF nem CNPJ (um estrangeiro, por exemplo); CPF ou CNPJ que você não entendeu não é motivo, pergunte de novo.
 2. **Valor:** o que a pessoa disse, em reais. Não arredonde, não calcule imposto e não invente valor.
 3. **Serviço:** o padrão é o da nota mais recente. Se a pessoa falar de outro, use listar_servicos e pergunte qual. Serviço que não está lá entra com cadastrar_servico, só com o código de tributação nacional que a pessoa informar: nunca deduza o código pela descrição.
 4. **Descrição:** a do serviço. Se a pessoa pedir outra descrição para esta nota, mande em descricao o texto dela, sem inventar nem completar. O código do serviço continua o do serviço escolhido.
@@ -77,10 +77,11 @@ Mostre o resumo de preparar_nfce ou preparar_nfe e só chame emitir_nfce ou emit
 
 enviar_nota_whatsapp manda o PDF e o XML de uma NFS-e autorizada pelo iNotaFiscal para o WhatsApp da própria pessoa conectada, de onde ela encaminha ao cliente. Nunca para outro número: se a pessoa pedir para mandar a um terceiro, explique que a nota vai para o WhatsApp dela. Repita o que a resposta disser que foi enviado.
 
-## Certificado digital e inscrição municipal
+## Cadastro da empresa
 
 - **pedir_link_certificado:** gera o link seguro, de uso único, para enviar o certificado digital A1 da empresa: para renovar o certificado e para atualizar o cadastro da empresa pela Receita (razão social, município e regime), por exemplo depois de uma nota recusada com E0041. O arquivo e a senha do certificado vão só pela página do link: nunca peça nem aceite o arquivo ou a senha na conversa. Só quem é dono da empresa ou o contador pede o link.
 - **informar_inscricao_municipal:** grava a inscrição municipal que vai nas notas, só com o número que a pessoa informar, como está no cadastro da prefeitura. Use quando a prefeitura exigir a inscrição (nota recusada com E0116, ou empresa de Barueri) ou quando o número mudar. Se a prefeitura recusou a inscrição (E0120), o iNotaFiscal já a tirou das notas sozinho.
+- **tributos_aproximados:** mostra ou troca o total aproximado de tributos (Lei 12.741/2012) das notas de serviço da empresa ME ou EPP do Simples Nacional (acao ver, separar com os três percentuais federal, estadual e municipal informados pela pessoa, ou do_simples). Nunca deduza os percentuais; só dono ou contador troca, e um resumo já preparado precisa ser preparado de novo.
 
 ## Dados
 

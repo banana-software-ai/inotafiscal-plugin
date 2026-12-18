@@ -24,7 +24,7 @@ Passo a passo completo, também para o ChatGPT e o Claude Code: https://inotafis
 - Cancelar NFS-e emitida pelo iNotaFiscal.
 - Consultar empresas, clientes, serviços, o saldo de notas, as notas emitidas (inclusive as NFS-e emitidas em outro sistema) e as NFS-e recebidas de fornecedores.
 - Baixar o PDF e o XML da NFS-e (links válidos por 24 horas) ou receber a NFS-e no próprio WhatsApp.
-- Cadastrar um serviço, pedir o link seguro para trocar o certificado digital e informar a inscrição municipal da empresa.
+- Cadastrar um serviço, pedir o link seguro para trocar o certificado digital, informar a inscrição municipal e ajustar o total aproximado de tributos das notas do Simples Nacional.
 
 ## Preço
 
